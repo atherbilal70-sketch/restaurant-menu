@@ -1,80 +1,278 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { menu, restaurant } from "@/data/menu";
 
+const RED = "#C41230";
+const GOLD = "#F3A414";
+const CHARCOAL = "#1A1A1A";
+
+const telHref = `tel:${restaurant.phone}`;
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  restaurant.location + " " + restaurant.name
+)}`;
+
 export default function Home() {
-  const [activeCategory, setActiveCategory] = useState(menu[0].id);
-  const current = menu.find((c) => c.id === activeCategory) ?? menu[0];
+  const [activeId, setActiveId] = useState(menu[0].id);
+  const [scrolled, setScrolled] = useState(false);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-140px 0px -65% 0px", threshold: 0 }
+    );
+
+    menu.forEach((category) => {
+      const el = document.getElementById(category.id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const btn = tabRefs.current[activeId];
+    btn?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }, [activeId]);
+
+  function scrollToSection(id: string) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 132;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
 
   return (
-    <div className="flex flex-1 flex-col bg-amber-50 dark:bg-[#120c08]">
-      <header className="border-b border-amber-200 bg-white/80 backdrop-blur dark:border-amber-900/40 dark:bg-black/30">
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-2 px-6 py-10 text-center">
-          <h1 className="text-4xl font-bold text-amber-900 dark:text-amber-100">
-            {restaurant.name}
-          </h1>
-          <p className="text-amber-700 dark:text-amber-300">{restaurant.tagline}</p>
+    <div className="flex min-h-full flex-1 flex-col bg-[#1A1A1A] text-white">
+      {/* Top navbar */}
+      <header
+        className={`sticky top-0 z-40 transition-shadow duration-300 ${
+          scrolled ? "shadow-lg shadow-black/40" : ""
+        } bg-[#1A1A1A]/95 backdrop-blur border-b border-white/5`}
+      >
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-2">
+            <span
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black"
+              style={{ background: `linear-gradient(135deg, ${RED}, ${GOLD})` }}
+            >
+              🍗
+            </span>
+            <span className="text-lg font-extrabold tracking-tight">
+              {restaurant.name}
+            </span>
+          </div>
+          <a
+            href={telHref}
+            className="hidden items-center gap-2 rounded-full px-5 py-2 text-sm font-bold text-white transition-transform hover:scale-105 sm:flex"
+            style={{ backgroundColor: RED }}
+          >
+            📞 اتصل الآن
+          </a>
         </div>
       </header>
 
-      <nav className="sticky top-0 z-10 border-b border-amber-200 bg-amber-50/95 backdrop-blur dark:border-amber-900/40 dark:bg-[#120c08]/95">
-        <div className="mx-auto flex max-w-4xl gap-2 overflow-x-auto px-4 py-3">
-          {menu.map((category) => (
-            <button
-              key={category.id}
-              onClick={() => setActiveCategory(category.id)}
-              className={`shrink-0 rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                category.id === activeCategory
-                  ? "bg-amber-600 text-white"
-                  : "bg-white text-amber-800 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-900/40"
-              }`}
+      {/* Hero */}
+      <section
+        className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24"
+        style={{
+          background: `radial-gradient(circle at 85% 20%, ${RED}33, transparent 55%), radial-gradient(circle at 10% 90%, ${GOLD}22, transparent 55%), ${CHARCOAL}`,
+        }}
+      >
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center lg:flex-row-reverse lg:items-center lg:text-right">
+          <div className="flex-1">
+            <span
+              className="inline-block rounded-full px-4 py-1 text-xs font-bold tracking-wide text-[#1A1A1A]"
+              style={{ backgroundColor: GOLD }}
             >
-              {category.name}
-            </button>
-          ))}
+              الأشهى دائماً 🔥
+            </span>
+            <h1 className="mt-5 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
+              دجاج مقرمش،
+              <br />
+              <span style={{ color: GOLD }}>نكهة</span> ما تنساها
+            </h1>
+            <p className="mt-5 max-w-md text-base text-white/70 sm:text-lg lg:mx-0 mx-auto">
+              وجبات {restaurant.name} الطازجة تصلك أينما كنت في{" "}
+              {restaurant.location}.
+            </p>
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start justify-center">
+              <a
+                href={telHref}
+                className="w-full rounded-full px-8 py-4 text-center text-base font-extrabold text-white shadow-lg shadow-red-900/30 transition-transform hover:scale-105 sm:w-auto"
+                style={{ backgroundColor: RED }}
+              >
+                🛵 اطلب الآن
+              </a>
+              <button
+                onClick={() => scrollToSection(menu[0].id)}
+                className="w-full rounded-full border-2 px-8 py-4 text-center text-base font-bold transition-colors hover:bg-white/10 sm:w-auto"
+                style={{ borderColor: GOLD, color: GOLD }}
+              >
+                شاهد المنيو
+              </button>
+            </div>
+          </div>
+
+          <div className="relative flex flex-1 items-center justify-center">
+            <div
+              className="flex h-56 w-56 items-center justify-center rounded-full text-8xl shadow-2xl sm:h-72 sm:w-72 sm:text-9xl"
+              style={{
+                background: `linear-gradient(135deg, ${RED}, ${GOLD})`,
+              }}
+            >
+              🍗
+            </div>
+            <div
+              className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-[#1A1A1A] shadow-xl sm:right-4 sm:left-auto sm:translate-x-0"
+            >
+              🚴 التوصيل: {restaurant.deliveryFee}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky category tabs */}
+      <nav className="sticky top-[57px] z-30 border-b border-white/10 bg-[#1A1A1A]/95 backdrop-blur">
+        <div className="no-scrollbar mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 py-3 sm:px-6">
+          {menu.map((category) => {
+            const isActive = category.id === activeId;
+            return (
+              <button
+                key={category.id}
+                ref={(el) => {
+                  tabRefs.current[category.id] = el;
+                }}
+                onClick={() => scrollToSection(category.id)}
+                className="shrink-0 rounded-full px-5 py-2 text-sm font-bold transition-all duration-200"
+                style={
+                  isActive
+                    ? { backgroundColor: RED, color: "#fff" }
+                    : { backgroundColor: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.7)" }
+                }
+              >
+                {category.icon} {category.tabLabel}
+              </button>
+            );
+          })}
         </div>
       </nav>
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
-        <h2 className="mb-6 text-2xl font-bold text-amber-900 dark:text-amber-100">
-          {current.name}
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {current.items.map((item) => (
-            <div
-              key={item.id}
-              className="flex items-start gap-4 rounded-2xl border border-amber-200 bg-white p-4 shadow-sm dark:border-amber-900/40 dark:bg-amber-950/20"
+      {/* Menu sections */}
+      <main className="flex-1 bg-white text-[#1A1A1A]">
+        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+          {menu.map((category, idx) => (
+            <section
+              key={category.id}
+              id={category.id}
+              className={idx > 0 ? "mt-14 scroll-mt-32" : "scroll-mt-32"}
             >
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-2xl dark:bg-amber-900/40">
-                {item.emoji}
+              <div className="mb-6 flex items-center gap-3">
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-xl text-2xl"
+                  style={{ backgroundColor: `${GOLD}22` }}
+                >
+                  {category.icon}
+                </span>
+                <h2 className="text-2xl font-extrabold">{category.heading}</h2>
               </div>
-              <div className="flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-semibold text-amber-900 dark:text-amber-100">
-                    {item.name}
-                    {item.popular && (
-                      <span className="mr-2 rounded-full bg-amber-600 px-2 py-0.5 text-xs font-medium text-white">
-                        الأكثر طلباً
-                      </span>
-                    )}
-                  </h3>
-                </div>
-                <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">
-                  {item.description}
-                </p>
-                <p className="mt-2 font-bold text-amber-800 dark:text-amber-200">
-                  {item.price} {restaurant.currency}
-                </p>
+
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {category.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className="group flex items-center gap-4 rounded-2xl border border-black/5 bg-[#FAFAFA] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  >
+                    <div
+                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl transition-transform duration-300 group-hover:scale-110"
+                      style={{
+                        background: `linear-gradient(135deg, ${RED}1a, ${GOLD}33)`,
+                      }}
+                    >
+                      {category.icon}
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-sm font-bold leading-snug text-[#1A1A1A] sm:text-base">
+                        {item.name}
+                      </h3>
+                      <p
+                        className="mt-1.5 text-base font-extrabold sm:text-lg"
+                        style={{ color: RED }}
+                      >
+                        {item.price}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
+            </section>
           ))}
         </div>
       </main>
 
-      <footer className="border-t border-amber-200 bg-white/80 py-6 text-center text-sm text-amber-700 dark:border-amber-900/40 dark:bg-black/30 dark:text-amber-300">
-        © {new Date().getFullYear()} {restaurant.name} — جميع الحقوق محفوظة
+      {/* Footer */}
+      <footer className="bg-[#1A1A1A] px-4 pb-28 pt-12 sm:px-6 sm:pb-12">
+        <div className="mx-auto flex max-w-5xl flex-col gap-8 sm:flex-row-reverse sm:justify-between">
+          <div className="flex-1 text-center sm:text-right">
+            <h3 className="text-xl font-extrabold" style={{ color: GOLD }}>
+              {restaurant.name}
+            </h3>
+            <p className="mt-3 flex items-center justify-center gap-2 text-white/70 sm:justify-start">
+              📍 {restaurant.location}
+            </p>
+            <p className="mt-2 flex items-center justify-center gap-2 text-white/70 sm:justify-start">
+              📞{" "}
+              <a href={telHref} className="hover:underline">
+                {restaurant.phone}
+              </a>
+            </p>
+          </div>
+
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-1 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-6 py-8 text-center transition-colors hover:bg-white/10"
+          >
+            <span className="text-3xl">🗺️</span>
+            <span className="font-bold text-white/80">
+              افتح الموقع على خرائط Google
+            </span>
+          </a>
+        </div>
+        <p className="mt-8 text-center text-xs text-white/40">
+          © {new Date().getFullYear()} {restaurant.name} — جميع الحقوق محفوظة
+        </p>
       </footer>
+
+      {/* Floating order-now button */}
+      <a
+        href={telHref}
+        className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-center gap-2 rounded-full py-4 text-base font-extrabold text-white shadow-2xl shadow-black/50 transition-transform hover:scale-[1.02] sm:inset-x-auto sm:left-6 sm:right-auto sm:w-auto sm:px-8"
+        style={{ backgroundColor: RED }}
+      >
+        <span
+          className="flex h-6 w-6 items-center justify-center rounded-full text-xs"
+          style={{ backgroundColor: GOLD, color: "#1A1A1A" }}
+        >
+          📞
+        </span>
+        اطلب الآن — {restaurant.phone}
+      </a>
     </div>
   );
 }

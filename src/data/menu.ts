@@ -1,140 +1,92 @@
 export type MenuItem = {
-  id: string;
   name: string;
-  description: string;
-  price: number;
-  emoji: string;
-  popular?: boolean;
+  price: string;
 };
 
 export type MenuCategory = {
   id: string;
-  name: string;
+  tabLabel: string;
+  heading: string;
+  icon: string;
   items: MenuItem[];
 };
 
 export const restaurant = {
-  name: "مطعم الأصالة",
-  tagline: "نكهات أصيلة، بلمسة عصرية",
-  currency: "ر.س",
+  name: "مستر كنتاكي",
+  nameEn: "Mr. Kentucky",
+  phone: "07505521872",
+  location: "الطارمية - شارع الشهداء",
+  deliveryFee: "1,000 د.ع",
 };
 
 export const menu: MenuCategory[] = [
   {
-    id: "appetizers",
-    name: "مقبلات",
+    id: "kentaky",
+    tabLabel: "الكنتاكي",
+    heading: "الكنتاكي (حار + بارد)",
+    icon: "🍗",
     items: [
+      { name: "وجبة كنتاكي 2 قطع + فنكر + كولا", price: "4,000 د.ع" },
+      { name: "وجبة كنتاكي 3 قطع + فنكر + كولا", price: "5,000 د.ع" },
+      { name: "وجبة كنتاكي 4 قطع + فنكر + 2 كولا", price: "6,000 د.ع" },
+      { name: "وجبة كنتاكي 5 قطع + فنكر + 2 كولا", price: "8,000 د.ع" },
+      { name: "وجبة كنتاكي 6 قطع + فنكر + كولا عائلي", price: "10,000 د.ع" },
+      { name: "وجبة كنتاكي 8 قطع + فنكر + كولا عائلي", price: "12,000 د.ع" },
+      { name: "وجبة كنتاكي 10 قطع + فنكر + كولا عائلي", price: "15,000 د.ع" },
+      { name: "وجبة كنتاكي 15 قطع + فنكر + كولا عائلي", price: "20,000 د.ع" },
       {
-        id: "hummus",
-        name: "حمص بالطحينة",
-        description: "حمص كريمي مع زيت الزيتون وحبات الصنوبر",
-        price: 18,
-        emoji: "🥙",
-        popular: true,
-      },
-      {
-        id: "fattoush",
-        name: "فتوش",
-        description: "خضار طازجة مع خبز محمص ودبس الرمان",
-        price: 22,
-        emoji: "🥗",
-      },
-      {
-        id: "kibbeh",
-        name: "كبة مقلية",
-        description: "كبة برغل محشوة باللحم المفروم والصنوبر",
-        price: 26,
-        emoji: "🍢",
+        name: "وجبة كرسي ستربس 3 قطع كنتاكي + 2 قطع ستربس + فنكر + 2 كولا",
+        price: "8,000 د.ع",
       },
     ],
   },
   {
-    id: "mains",
-    name: "أطباق رئيسية",
+    id: "sandwich",
+    tabLabel: "السندويش",
+    heading: "السندويش",
+    icon: "🥪",
     items: [
-      {
-        id: "mandi",
-        name: "مندي لحم",
-        description: "لحم ضأن طري مع أرز مندي وتوابل خاصة",
-        price: 65,
-        emoji: "🍚",
-        popular: true,
-      },
-      {
-        id: "kabsa",
-        name: "كبسة دجاج",
-        description: "دجاج مشوي فوق أرز كبسة بالبهارات",
-        price: 48,
-        emoji: "🍗",
-      },
-      {
-        id: "molokhia",
-        name: "ملوخية بالدجاج",
-        description: "ملوخية طازجة تقدم مع الأرز والدجاج",
-        price: 42,
-        emoji: "🍲",
-      },
+      { name: "تويستر", price: "2,500 د.ع" },
+      { name: "تويستر راب", price: "2,500 د.ع" },
+      { name: "فلر سبايسي", price: "2,500 د.ع" },
+      { name: "فلر بارد", price: "2,500 د.ع" },
+      { name: "بركر دجاج", price: "2,000 د.ع" },
+      { name: "بركر دجاج مدخن", price: "2,000 د.ع" },
+      { name: "بركر لحم", price: "3,000 د.ع" },
+      { name: "بركر لحم مدخن", price: "3,000 د.ع" },
+      { name: "صاج بركر لحم", price: "3,000 د.ع" },
     ],
   },
   {
-    id: "grills",
-    name: "مشويات",
+    id: "rizo",
+    tabLabel: "ريزو",
+    heading: "ريزو",
+    icon: "🌯",
     items: [
-      {
-        id: "shish-tawook",
-        name: "شيش طاووق",
-        description: "قطع دجاج متبلة ومشوية على الفحم",
-        price: 38,
-        emoji: "🍢",
-      },
-      {
-        id: "mixed-grill",
-        name: "مشاوي مشكلة",
-        description: "تشكيلة من اللحم والدجاج والكفتة",
-        price: 72,
-        emoji: "🍖",
-        popular: true,
-      },
+      { name: "ريزو مدخن", price: "3,000 د.ع" },
+      { name: "ريزو بالجبن", price: "3,000 د.ع" },
+      { name: "ريزو المستر", price: "3,000 د.ع" },
+      { name: "ريزو أعشاب", price: "3,000 د.ع" },
+      { name: "ريزو سبايسي", price: "3,000 د.ع" },
     ],
   },
   {
-    id: "desserts",
-    name: "حلويات",
+    id: "extras",
+    tabLabel: "الاضافات",
+    heading: "الاضافات",
+    icon: "🍟",
     items: [
-      {
-        id: "kunafa",
-        name: "كنافة نابلسية",
-        description: "كنافة جبنة بالقطر وجوز الهند",
-        price: 24,
-        emoji: "🍮",
-      },
-      {
-        id: "umm-ali",
-        name: "أم علي",
-        description: "حلى ساخن بالمكسرات والقشطة",
-        price: 20,
-        emoji: "🍰",
-      },
-    ],
-  },
-  {
-    id: "drinks",
-    name: "مشروبات",
-    items: [
-      {
-        id: "karkade",
-        name: "كركديه بارد",
-        description: "مشروب الكركديه المنعش",
-        price: 12,
-        emoji: "🥤",
-      },
-      {
-        id: "arabic-coffee",
-        name: "قهوة عربية",
-        description: "قهوة عربية أصيلة بالهيل",
-        price: 10,
-        emoji: "☕",
-      },
+      { name: "علبة كولا (صغير)", price: "250 د.ع" },
+      { name: "علبة كولا", price: "500 د.ع" },
+      { name: "بطل كولا عائلي", price: "1,000 د.ع" },
+      { name: "علبة بطاطا صغير + كولا", price: "1,000 د.ع" },
+      { name: "علبة بطاطا عائلي", price: "2,000 د.ع" },
+      { name: "علبة بطاطا عائلي جبن", price: "3,000 د.ع" },
+      { name: "قطعة كنتاكي", price: "1,500 د.ع" },
+      { name: "قطعة ستربس", price: "1,500 د.ع" },
+      { name: "مقبلات صغير", price: "1,000 د.ع" },
+      { name: "صمون 5 قطع", price: "500 د.ع" },
+      { name: "ثومية 5 قطع", price: "1,000 د.ع" },
     ],
   },
 ];
