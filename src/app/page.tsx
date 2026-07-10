@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { menu, restaurant } from "@/data/menu";
+import { getItemIcon, menu, restaurant } from "@/data/menu";
+import { Icon } from "@/components/Icons";
 
 const RED = "#C41230";
 const GOLD = "#F3A414";
@@ -67,10 +68,10 @@ export default function Home() {
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2">
             <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black"
+              className="flex h-10 w-10 items-center justify-center rounded-xl"
               style={{ background: `linear-gradient(135deg, ${RED}, ${GOLD})` }}
             >
-              🍗
+              <Icon name="chicken" className="h-6 w-6 text-white" />
             </span>
             <span className="text-lg font-extrabold tracking-tight">
               {restaurant.name}
@@ -81,7 +82,8 @@ export default function Home() {
             className="hidden items-center gap-2 rounded-full px-5 py-2 text-sm font-bold text-white transition-transform hover:scale-105 sm:flex"
             style={{ backgroundColor: RED }}
           >
-            📞 اتصل الآن
+            <Icon name="phone" className="h-4 w-4" />
+            اتصل الآن
           </a>
         </div>
       </header>
@@ -96,10 +98,11 @@ export default function Home() {
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center lg:flex-row-reverse lg:items-center lg:text-right">
           <div className="flex-1">
             <span
-              className="inline-block rounded-full px-4 py-1 text-xs font-bold tracking-wide text-[#1A1A1A]"
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-1 text-xs font-bold tracking-wide text-[#1A1A1A]"
               style={{ backgroundColor: GOLD }}
             >
-              الأشهى دائماً 🔥
+              <Icon name="flame" className="h-3.5 w-3.5" />
+              الأشهى دائماً
             </span>
             <h1 className="mt-5 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
               دجاج مقرمش،
@@ -113,10 +116,11 @@ export default function Home() {
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start justify-center">
               <a
                 href={telHref}
-                className="w-full rounded-full px-8 py-4 text-center text-base font-extrabold text-white shadow-lg shadow-red-900/30 transition-transform hover:scale-105 sm:w-auto"
+                className="flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-center text-base font-extrabold text-white shadow-lg shadow-red-900/30 transition-transform hover:scale-105 sm:w-auto"
                 style={{ backgroundColor: RED }}
               >
-                🛵 اطلب الآن
+                <Icon name="scooter" className="h-5 w-5" />
+                اطلب الآن
               </a>
               <button
                 onClick={() => scrollToSection(menu[0].id)}
@@ -130,17 +134,16 @@ export default function Home() {
 
           <div className="relative flex flex-1 items-center justify-center">
             <div
-              className="flex h-56 w-56 items-center justify-center rounded-full text-8xl shadow-2xl sm:h-72 sm:w-72 sm:text-9xl"
+              className="flex h-56 w-56 items-center justify-center rounded-full shadow-2xl sm:h-72 sm:w-72"
               style={{
                 background: `linear-gradient(135deg, ${RED}, ${GOLD})`,
               }}
             >
-              🍗
+              <Icon name="chicken" className="h-24 w-24 text-white sm:h-32 sm:w-32" />
             </div>
-            <div
-              className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-[#1A1A1A] shadow-xl sm:right-4 sm:left-auto sm:translate-x-0"
-            >
-              🚴 التوصيل: {restaurant.deliveryFee}
+            <div className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-[#1A1A1A] shadow-xl sm:right-4 sm:left-auto sm:translate-x-0">
+              <Icon name="scooter" className="h-4 w-4" style={{ color: RED }} />
+              التوصيل: {restaurant.deliveryFee}
             </div>
           </div>
         </div>
@@ -158,14 +161,15 @@ export default function Home() {
                   tabRefs.current[category.id] = el;
                 }}
                 onClick={() => scrollToSection(category.id)}
-                className="shrink-0 rounded-full px-5 py-2 text-sm font-bold transition-all duration-200"
+                className="flex shrink-0 items-center gap-2 rounded-full px-5 py-2 text-sm font-bold transition-all duration-200"
                 style={
                   isActive
                     ? { backgroundColor: RED, color: "#fff" }
                     : { backgroundColor: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.7)" }
                 }
               >
-                {category.icon} {category.tabLabel}
+                <Icon name={category.icon} className="h-4 w-4" />
+                {category.tabLabel}
               </button>
             );
           })}
@@ -183,10 +187,10 @@ export default function Home() {
             >
               <div className="mb-6 flex items-center gap-3">
                 <span
-                  className="flex h-11 w-11 items-center justify-center rounded-xl text-2xl"
-                  style={{ backgroundColor: `${GOLD}22` }}
+                  className="flex h-11 w-11 items-center justify-center rounded-xl"
+                  style={{ backgroundColor: `${GOLD}22`, color: RED }}
                 >
-                  {category.icon}
+                  <Icon name={category.icon} className="h-6 w-6" />
                 </span>
                 <h2 className="text-2xl font-extrabold">{category.heading}</h2>
               </div>
@@ -198,12 +202,13 @@ export default function Home() {
                     className="group flex items-center gap-4 rounded-2xl border border-black/5 bg-[#FAFAFA] p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                   >
                     <div
-                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl transition-transform duration-300 group-hover:scale-110"
+                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
                       style={{
                         background: `linear-gradient(135deg, ${RED}1a, ${GOLD}33)`,
+                        color: RED,
                       }}
                     >
-                      {category.icon}
+                      <Icon name={getItemIcon(category, item)} className="h-8 w-8" />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-sm font-bold leading-snug text-[#1A1A1A] sm:text-base">
@@ -232,10 +237,11 @@ export default function Home() {
               {restaurant.name}
             </h3>
             <p className="mt-3 flex items-center justify-center gap-2 text-white/70 sm:justify-start">
-              📍 {restaurant.location}
+              <Icon name="pin" className="h-4 w-4" />
+              {restaurant.location}
             </p>
             <p className="mt-2 flex items-center justify-center gap-2 text-white/70 sm:justify-start">
-              📞{" "}
+              <Icon name="phone" className="h-4 w-4" />
               <a href={telHref} className="hover:underline">
                 {restaurant.phone}
               </a>
@@ -248,7 +254,7 @@ export default function Home() {
             rel="noopener noreferrer"
             className="flex flex-1 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-6 py-8 text-center transition-colors hover:bg-white/10"
           >
-            <span className="text-3xl">🗺️</span>
+            <Icon name="map" className="h-8 w-8" style={{ color: GOLD }} />
             <span className="font-bold text-white/80">
               افتح الموقع على خرائط Google
             </span>
@@ -266,10 +272,10 @@ export default function Home() {
         style={{ backgroundColor: RED }}
       >
         <span
-          className="flex h-6 w-6 items-center justify-center rounded-full text-xs"
+          className="flex h-6 w-6 items-center justify-center rounded-full"
           style={{ backgroundColor: GOLD, color: "#1A1A1A" }}
         >
-          📞
+          <Icon name="phone" className="h-3.5 w-3.5" />
         </span>
         اطلب الآن — {restaurant.phone}
       </a>

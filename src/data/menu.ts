@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/Icons";
+
 export type MenuItem = {
   name: string;
   price: string;
@@ -7,9 +9,20 @@ export type MenuCategory = {
   id: string;
   tabLabel: string;
   heading: string;
-  icon: string;
+  icon: IconName;
   items: MenuItem[];
 };
+
+export function getItemIcon(category: MenuCategory, item: MenuItem): IconName {
+  if (category.id !== "extras") return category.icon;
+  const n = item.name;
+  if (n.includes("كولا")) return "drink";
+  if (n.includes("بطاطا")) return "fries";
+  if (n.includes("صمون")) return "bread";
+  if (n.includes("ثوم")) return "sauce";
+  if (n.includes("قطعة")) return "chicken";
+  return category.icon;
+}
 
 export const restaurant = {
   name: "مستر كنتاكي",
@@ -24,7 +37,7 @@ export const menu: MenuCategory[] = [
     id: "kentaky",
     tabLabel: "الكنتاكي",
     heading: "الكنتاكي (حار + بارد)",
-    icon: "🍗",
+    icon: "chicken",
     items: [
       { name: "وجبة كنتاكي 2 قطع + فنكر + كولا", price: "4,000 د.ع" },
       { name: "وجبة كنتاكي 3 قطع + فنكر + كولا", price: "5,000 د.ع" },
@@ -44,7 +57,7 @@ export const menu: MenuCategory[] = [
     id: "sandwich",
     tabLabel: "السندويش",
     heading: "السندويش",
-    icon: "🥪",
+    icon: "burger",
     items: [
       { name: "تويستر", price: "2,500 د.ع" },
       { name: "تويستر راب", price: "2,500 د.ع" },
@@ -61,7 +74,7 @@ export const menu: MenuCategory[] = [
     id: "rizo",
     tabLabel: "ريزو",
     heading: "ريزو",
-    icon: "🌯",
+    icon: "wrap",
     items: [
       { name: "ريزو مدخن", price: "3,000 د.ع" },
       { name: "ريزو بالجبن", price: "3,000 د.ع" },
@@ -74,7 +87,7 @@ export const menu: MenuCategory[] = [
     id: "extras",
     tabLabel: "الاضافات",
     heading: "الاضافات",
-    icon: "🍟",
+    icon: "fries",
     items: [
       { name: "علبة كولا (صغير)", price: "250 د.ع" },
       { name: "علبة كولا", price: "500 د.ع" },
